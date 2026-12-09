@@ -12,6 +12,7 @@ You are working in the SoFar repository (read `README.md` first). The code is do
 
 1. `python -m pytest -q`: all tests pass before you start.
 2. `python extract.py`: writes `data/botchan/extracted/ch01.json` … `ch11.json`. It skips chapters that already have a file, so after a failure just run it again.
+   **No API key in your environment?** Do the extraction yourself instead: for each chapter in order, read `data/botchan/chapters/chNN.txt` and write `data/botchan/extracted/chNN.json` exactly as the `PROMPT` in `extract.py` describes (same JSON shape, same rules, reuse ids from earlier chapters, nothing from later chapters). Then continue with step 3. Without a key the app still works: it shows the graph facts instead of phrased answers.
 3. **Review for spoilers. This is the most important step.** For each `chNN.json`, open `data/botchan/chapters/chNN.txt` and check that every fact, alias and relationship is stated or clearly shown **in that chapter**. The model knows this famous novel and may slip in something from a later chapter. Fix the JSON by hand: delete what the chapter doesn't support, or move it to the JSON of the chapter where it is revealed. Also merge duplicate characters (two ids for one person): keep the first id and replace the other everywhere.
 4. `python build_graph.py`: writes `data/botchan/botchan.rl` and prints node counts. Expect roughly 15–40 characters and 30–90 events.
 5. Check, with `--no-llm` so you see the raw graph facts:
