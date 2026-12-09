@@ -1,0 +1,5 @@
+relate-db>=1.6
+openai>=1.40
+python-dotenv>=1.0
+streamlit>=1.40
+pytest>=8
